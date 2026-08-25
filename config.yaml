@@ -1,0 +1,49 @@
+dataset:
+  url: "https://snap.stanford.edu/data/cit-HepTh.txt.gz"
+  name: "cit-HepTh"
+  expected_nodes: 27770
+  expected_edges: 352807
+  data_dir: "data"
+
+benchmark:
+  warmup_iterations: 20
+  read_iterations: 100
+  num_start_nodes: 50
+  concurrency_levels: [1, 10, 40]
+  read_write_ratio: 0.8
+  mixed_duration_seconds: 60
+  random_seed: 42
+  batch_size: 1000
+
+platforms:
+  cognodb:
+    type: bolt
+    env_uri: COGNODB_URI
+    env_password: COGNODB_PASSWORD
+    env_user: COGNODB_USER
+    default_user: "cognodb"
+  neo4j_aura:
+    type: bolt
+    env_uri: NEO4J_URI
+    env_password: NEO4J_PASSWORD
+    env_user: NEO4J_USER
+    default_user: "neo4j"
+    rate_limit_rpm: 25
+  memgraph:
+    type: bolt
+    uri: "bolt://localhost:7688"
+    user: ""
+    password: ""
+  arangodb:
+    type: arangodb
+    url: "http://localhost:8529"
+    db_name: "benchmark"
+    env_password: ARANGO_ROOT_PASSWORD
+    default_user: "root"
+  surrealdb:
+    type: surrealdb
+    env_uri: SURREALDB_URI
+    env_namespace: SURREALDB_NS
+    env_database: SURREALDB_DB
+    env_user: SURREALDB_USER
+    env_password: SURREALDB_PASSWORD

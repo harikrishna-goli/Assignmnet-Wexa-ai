@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  memgraph:
+    image: memgraph/memgraph:latest
+    container_name: benchmark-memgraph
+    ports:
+      - "7688:7687"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    restart: unless-stopped
+
+  arangodb:
+    image: arangodb/arangodb:3.12
+    container_name: benchmark-arangodb
+    ports:
+      - "8529:8529"
+    environment:
+      ARANGO_ROOT_PASSWORD: ${ARANGO_ROOT_PASSWORD:-benchmark}
+    command: >
+      arangod
+      --server.endpoint tcp://0.0.0.0:8529
+      --rocksdb.block-cache-size 134217728
+      --rocksdb.total-write-buffer-size 67108864
+      --rocksdb.enforce-block-cache-size-limit true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    restart: unless-stopped
